@@ -85,9 +85,14 @@ insert into enrollments (user_id, cours_id, date_inscription, progression) value
 -- insert into enrollments (user_id, cours_id, date_inscription, progression)
 -- values (2, 1, '2026-03-15', 0);
 
+-- MySQL Error (1062): Duplicate entry '2-1' 
+-- for key 'enrollments.uq_enrollments_user_cours'
+
 -- -- =========================== Progress constraint Error
 -- insert into enrollments (user_id, cours_id, date_inscription, progression)
 -- values (9, 1, '2026-03-15', 120);
+
+-- MySQL Error (3819): Check constraint 'chk_enrollments_progression' is violated.
 
 
 
