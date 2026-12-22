@@ -1,3 +1,6 @@
+
+SET NAMES utf8mb4;
+
 use skillnest;
 
 -- ================================== v2
