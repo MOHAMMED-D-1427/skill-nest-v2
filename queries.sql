@@ -39,6 +39,47 @@ select formateur, count(*) as num_cours from courses
 group by formateur having count(*) >= 3; 
 
 
+-- ========================================= V2
 
+-- 1. users
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nom VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  mot_de_passe VARCHAR(255) NOT NULL,
+  role ENUM('apprenant', 'admin') NOT NULL DEFAULT 'apprenant',
+  date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 2. lessons
+CREATE TABLE lessons (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  cours_id INT NOT NULL,
+  titre VARCHAR(150) NOT NULL,
+  position INT NOT NULL,
+  duree_minutes INT NOT NULL,
+  CONSTRAINT chk_lessons_position CHECK (position > 0),
+  CONSTRAINT chk_lessons_duree CHECK (duree_minutes > 0),
+  CONSTRAINT uq_lessons_cours_position UNIQUE (cours_id, position),
+  CONSTRAINT fk_lessons_cours FOREIGN KEY (cours_id)
+    REFERENCES cours(id)
+    ON DELETE CASCADE
+);
+
+-- 3. enrollments
+CREATE TABLE enrollments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  cours_id INT NOT NULL,
+  date_inscription DATE NOT NULL DEFAULT (CURRENT_DATE),
+  progression INT NOT NULL DEFAULT 0,
+  CONSTRAINT chk_enrollments_progression CHECK (progression BETWEEN 0 AND 100),
+  CONSTRAINT uq_enrollments_user_cours UNIQUE (user_id, cours_id),
+  CONSTRAINT fk_enrollments_user FOREIGN KEY (user_id)
+    REFERENCES users(id),
+  CONSTRAINT fk_enrollments_cours FOREIGN KEY (cours_id)
+    REFERENCES cours(id)
+    ON DELETE RESTRICT
+);
 
 
