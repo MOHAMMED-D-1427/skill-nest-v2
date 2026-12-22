@@ -75,7 +75,7 @@ create table lessons (
   constraint chk_lessons_duree check (duree_minutes > 0),
   constraint uq_lessons_cours_position unique (cours_id, position),
   constraint fk_lessons_cours foreign key (cours_id)
-    references cours(id)
+    references courses(id)
    on delete cascade
 );
 
@@ -91,7 +91,7 @@ create table enrollments (
   constraint fk_enrollments_user foreign key (user_id)
     references users(id),
   constraint fk_enrollments_cours foreign key (cours_id)
-    references cours(id)
+    references courses(id)
    on delete RESTRICT
 );
 
