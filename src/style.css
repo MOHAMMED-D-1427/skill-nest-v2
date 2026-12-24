@@ -1,0 +1,244 @@
+:root {
+    --ink: #14343b;
+    --bg: #eef4f2;
+    --card: #fff;
+    --sun: #f2b134;
+    --web: #2f6fed;
+    --bdd: #0f8b72;
+    --devops: #8a4fd0
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 Figtree, system-ui, sans-serif
+}
+
+h1,
+h2,
+.logo {
+    font-family: "Bricolage Grotesque", sans-serif;
+    line-height: 1.15
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    margin: 0 0 .3rem
+}
+
+h2 {
+    font-size: 1.3rem
+}
+
+a {
+    color: inherit
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem 5%;
+    background: var(--ink);
+    color: #fff
+}
+
+.logo {
+    font-size: 1.5rem;
+    text-decoration: none
+}
+
+nav {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    align-items: center
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 2.5rem 5%
+}
+
+.lead {
+    margin: 0 0 2rem
+}
+
+.btn {
+    background: var(--sun);
+    color: var(--ink);
+    border: 0;
+    border-radius: 6px;
+    padding: .55rem 1rem;
+    font: 600 1rem Figtree, sans-serif;
+    text-decoration: none;
+    cursor: pointer
+}
+
+fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem
+}
+
+legend {
+    font-weight: 600;
+    margin-bottom: .4rem
+}
+
+fieldset label {
+    background: var(--card);
+    padding: .35rem .9rem;
+    border-radius: 99px;
+    cursor: pointer
+}
+
+fieldset input {
+    position: absolute;
+    opacity: 0
+}
+
+label:has(:checked) {
+    background: var(--ink);
+    color: #fff
+}
+
+label:has(:focus-visible) {
+    outline: 3px solid var(--sun)
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+    align-items: start
+}
+
+.card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 1.3rem;
+    border-top: 8px solid var(--c)
+}
+
+.web {
+    --c: var(--web)
+}
+
+.bdd {
+    --c: var(--bdd)
+}
+
+.devops {
+    --c: var(--devops)
+}
+
+.tag {
+    color: var(--c);
+    font-weight: 600;
+    margin: 0
+}
+
+.meta {
+    font-size: .9rem
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 600
+}
+
+ol {
+    padding-left: 1.2rem
+}
+
+li span {
+    float: right;
+    opacity: .7;
+    margin-left: .5rem
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    font-size: 1.2rem
+}
+
+.box {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 1.8rem;
+    max-width: 420px;
+    margin: auto
+}
+
+.wide {
+    max-width: none;
+    margin-bottom: 1.5rem
+}
+
+form label {
+    display: block;
+    margin-bottom: 1rem;
+    font-weight: 600
+}
+
+input:not([type=radio]),
+select,
+textarea {
+    display: block;
+    width: 100%;
+    padding: .6rem;
+    border: 1px solid #9bb3b0;
+    border-radius: 6px;
+    font: inherit
+}
+
+progress {
+    width: 100%;
+    accent-color: var(--bdd)
+}
+
+.scroll {
+    overflow-x: auto
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card)
+}
+
+th,
+td {
+    padding: .7rem;
+    text-align: left;
+    border-bottom: 1px solid #d5e2df;
+    vertical-align: top
+}
+
+.state {
+    color: var(--bdd);
+    font-weight: 600
+}
+
+.draft {
+    color: #a35f00
+}
+
+.card:focus-within {
+    background: color-mix(in srgb, var(--c) 15%, white);
+    outline: 2px solid var(--c)
+}
