@@ -1,9 +1,24 @@
 <?php
 require_once "connection.php";
 
-$data = $pdo->query("SELECT * FROM courses")->fetchAll();
+$catId = (int) $_GET["cat"];
 
-$category = $_GET["cat"] ?? "0";
+$categories = $pdo->query("SELECT id, nom FROM categories ORDER BY id")->fetchAll();
+
+$sql = "SELECT cou.*, cat.nom AS categorie_nom
+        FROM courses cou
+        JOIN categories cat ON cat.id = cou.categorie_id";
+$params = [];
+
+if ($catId > 0) {
+    $sql .= " WHERE cou.categorie_id = ?";
+    $params[] = $catId;
+}
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
+$data = $stmt->fetchAll();
+
 
 ?>
 
@@ -21,27 +36,31 @@ $category = $_GET["cat"] ?? "0";
     <nav><a href="index.php">Cours</a><a href="signin.php">Se connecter</a><a class="btn" href="signup.php">Créer un compte</a></nav>
 </header>
     <main>
-        <h1>Apprenez à construire pour de vrai | <?= $category ?></h1>
+        <h1>Apprenez à construire pour de vrai</h1>
         <p class="lead">Web, bases de données et DevOps, leçon par leçon.</p>
-        <div class="filters">
+        <!-- ========== -->
+        <form class="filters" method="get" action="index.php">
             <fieldset>
                 <legend>Catégorie</legend>
-                <label><input type="radio" name="cat" id="all-c" <?= $category=="0"?"checked":"" ?> onchange="this.form.submit()"><a href="?cat=0">Toutes</a> 
-                            </label>
-                <label><a href="?cat=1"><input type="radio" name="cat" id="f-web" <?= $category==1?"checked":"" ?>>Web </label></a>
-                <label><a href="?cat=2"><input type="radio" name="cat" id="f-bdd" <?= $category==2?"checked":"" ?>>Bases de données</a></label>
-                <label><a href="?cat=3"><input type="radio" name="cat" id="f-devops" <?= $category==3?"checked":"" ?>>DevOps</a></label>
+                <label>
+                    <input type="radio" name="cat" value="0" onchange="this.form.submit()" <?= $catId === 0 ? 'checked' : '' ?>>
+                    Toutes
+                </label>
+                <?php foreach ($categories as $c): ?>
+                    <label>
+                        <input type="radio" name="cat" value="<?= (int) $c['id'] ?>" onchange="this.form.submit()" <?= $catId === (int) $c['id'] ? 'checked' : '' ?>>
+                        <?= htmlspecialchars($c['nom']) ?>
+                    </label>
+                <?php endforeach; ?>
             </fieldset>
-            
-        </div>
+        </form>
+        <!-- ========== -->
 
         <div class="grid">
             <!-- ==================================================== -->
             <?php foreach($data as $course): ?>
-                <article class="card web debutant">
-                    <?php $cat = $pdo->query("SELECT * FROM categories WHERE id = {$course['categorie_id']}")->fetch(); ?>
-                    <!-- ===================  -->
-                    <p class="tag"><?=  $cat["nom"] ?>, <?= $course["niveau"] ?></p>
+                <article class="card">
+                    <p class="tag"><?= htmlspecialchars($course["categorie_nom"]) ?>, <?= $course["niveau"] ?></p>
                     <h2><?= $course["titre"] ?></h2>
                     
                     <p><?= $course["description"] ?></p>
@@ -64,7 +83,7 @@ $category = $_GET["cat"] ?? "0";
             <?php endforeach; ?>
             <!-- ========================== ==========================-->
         </div>
-        <p class="empty">Aucun cours ne correspond. Choisissez « Toutes » ou « Tous » pour élargir la recherche.</p>
+        
     </main>
 
 </body>
