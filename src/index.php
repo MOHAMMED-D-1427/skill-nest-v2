@@ -1,7 +1,7 @@
 <?php
-require_once "connection.php";
+require_once "./config/database.php";
 
-$catId = (int) $_GET["cat"];
+$catId = (int) $_GET["cat"];            
 
 $categories = $pdo->query("SELECT id, nom FROM categories ORDER BY id")->fetchAll();
 
