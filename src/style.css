@@ -242,3 +242,16 @@ td {
     background: color-mix(in srgb, var(--c) 15%, white);
     outline: 2px solid var(--c)
 }
+
+
+/* ========================================================================== */
+
+.error-msg{
+    color: rgb(175, 0, 0);
+    font-weight: 600;
+}
+
+
+
+
+
