@@ -1,3 +1,5 @@
+SET NAMES utf8mb4;
+
 drop database if exists skillnest;
 create database skillnest;
 use skillnest;
@@ -47,8 +49,54 @@ alter table courses
     add constraint fk_course_categorie 
     foreign key (categorie_id)
     references categories(id)
-    on delete restrict
+   on delete restrict
     on update cascade;
+
+
+
+-- ========================================= V2
+
+-- 1. users
+create table users (
+  id int AUTO_INCREMENT primary key,
+  nom varchar(100) not null,
+  email varchar(150) not null unique,
+  mot_de_passe varchar(255) not null,
+  role enum('apprenant', 'admin') not null default 'apprenant',
+  date_creation datetime not null default CURRENT_TIMESTAMP 
+);
+
+-- 2. lessons
+create table lessons (
+  id int AUTO_INCREMENT primary key,
+  cours_id int not null,
+  titre varchar(150) not null,
+  position int not null,
+  duree_minutes int not null,
+  constraint chk_lessons_position check (position > 0),
+  constraint chk_lessons_duree check (duree_minutes > 0),
+  constraint uq_lessons_cours_position unique (cours_id, position),
+  constraint fk_lessons_cours foreign key (cours_id)
+    references courses(id)
+   on delete cascade
+);
+
+-- 3. enrollments
+create table enrollments (
+  id int AUTO_INCREMENT primary key,
+  user_id int not null,
+  cours_id int not null,
+  date_inscription DATE not null default (CURRENT_DATE),
+  progression int not null default 0,
+  constraint chk_enrollments_progression check (progression between 0 and 100),
+  constraint uq_enrollments_user_cours unique (user_id, cours_id),
+  constraint fk_enrollments_user foreign key (user_id)
+    references users(id),
+  constraint fk_enrollments_cours foreign key (cours_id)
+    references courses(id)
+   on delete RESTRICT
+);
+
 
 
 
