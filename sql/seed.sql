@@ -82,6 +82,8 @@ insert into enrollments (user_id, cours_id, date_inscription, progression) value
 (8, 5, '2026-03-13', 35),(9, 6, '2026-03-14', 5);
 
 
+
+
 -- ---------------------------
 
 -- =========================== Duplicataed Error

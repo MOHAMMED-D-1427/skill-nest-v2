@@ -52,11 +52,11 @@ $category = $_GET["cat"] ?? "0";
                     <!-- =================== Show Lessons -->
                     <?php $lessons = $pdo->query("SELECT * FROM lessons WHERE cours_id = {$course['id']}")->fetchAll(); ?>
 
-                        <?php foreach($lessons as $l): ?>
-                            <ol>
+                        <ol>
+                            <?php foreach($lessons as $l): ?>
                                 <li><?= $l["titre"]?><span><?= $l["duree_minutes"]?> min</span></li>
-                            </ol>
-                        <?php endforeach; ?>
+                            <?php endforeach; ?>
+                        </ol>
 
                     </details>
                     <footer><strong><?= $course["prix"]?> DH</strong><a class="btn" href="signin.php">S’inscrire</a></footer>
