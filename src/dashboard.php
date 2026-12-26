@@ -1,3 +1,17 @@
+<?php
+
+session_start();
+
+if(!($_SESSION["user_id"] ?? false)){   
+    header("Location: signin.php");
+    exit;
+}
+
+
+
+?>
+
+
 <!doctype html>
 <html lang="fr">
 <meta charset="utf-8">
@@ -8,11 +22,14 @@
     rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <header><a class="logo" href="index.php">Skill Nest</a>
-    <nav><a href="index.php">Se déconnecter</a></nav>
+    <nav><a href="logout.php">Se déconnecter</a></nav>
 </header>
 <main>
-    <h1>Mes cours</h1>
-
+    <div>
+        <h1><?= $_SESSION["nom"] ?> espace</h1>
+        <h2>Mes cours</h2>
+        
+    </div>
     <section class="box wide">
         <h2>PHP 8 & PDO Fondamentaux</h2><progress max="3" value="2"></progress>
         <ol>

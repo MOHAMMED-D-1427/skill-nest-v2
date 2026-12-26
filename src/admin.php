@@ -8,11 +8,11 @@
     rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <header><a class="logo" href="index.php">Skill Nest</a>
-    <nav></nav>
+    <nav><a href="logout.php">Se déconnecter</a></nav>
 </header>
 <main>
     <h1>Administration</h1>
-    <p class="lead">6 cours, 18 leçons, 20 inscriptions, 1 brouillon. <a href="index.html">Se déconnecter</a></p>
+    <p class="lead">6 cours, 18 leçons, 20 inscriptions, 1 brouillon. </p>
     <details class="box wide">
         <summary>Ajouter un cours</summary>
         <form><label>Titre<input type="text" name="titre" required></label><label>Description<textarea

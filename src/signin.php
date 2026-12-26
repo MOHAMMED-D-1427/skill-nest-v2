@@ -24,11 +24,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   }
 
   if (!$postErrors) {
-    $stm = $pdo->prepare("SELECT id, email, mot_de_passe FROM users WHERE email = ?");
+    $stm = $pdo->prepare("SELECT id, email, mot_de_passe, role FROM users WHERE email = ?");
     $stm->execute([$email]);
     $user = $stm->fetch(PDO::FETCH_ASSOC);
 
-    if ($user) { //  && password_verify($password, $user["mot_de_passe"])
+    if ($user && $user["role"] == "admin" && password_verify($password, $user["mot_de_passe"])) { 
+      session_regenerate_id(true);
+      $_SESSION["user_id"] = $user["id"];
+      $_SESSION["email"] = $user["email"];
+
+      header("Location: admin.php");
+      exit;
+    }else if ($user && password_verify($password, $user["mot_de_passe"])) { //  && password_verify($password, $user["mot_de_passe"])
       session_regenerate_id(true);
       $_SESSION["user_id"] = $user["id"];
       $_SESSION["email"] = $user["email"];

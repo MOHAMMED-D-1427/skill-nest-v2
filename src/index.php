@@ -1,7 +1,8 @@
 <?php
 require_once "./config/database.php";
 
-$catId = (int) $_GET["cat"];            
+$catId = (int) ($_GET["cat"] ?? 0);            
+
 
 $categories = $pdo->query("SELECT id, nom FROM categories ORDER BY id")->fetchAll();
 
@@ -64,7 +65,8 @@ $data = $stmt->fetchAll();
                     <h2><?= $course["titre"] ?></h2>
                     
                     <p><?= $course["description"] ?></p>
-                    <p class="meta"><?= $course["formateur"] ?><br><?= $course["duree_heures"] ?> h, 999 inscrits, note <?= $course["note"] ?></p>
+                    <?php $nb_insc = $pdo->query("SELECT count(*) nb_insc from enrollments where cours_id = {$course['id']}")->fetch() ?>
+                    <p class="meta"><?= $course["formateur"] ?><br><?= $course["duree_heures"] ?> h, <?= $nb_insc["nb_insc"] ?> inscrits, note <?= $course["note"] ?></p>
                     <details>
                         <summary>Voir les détails</summary>
                         <p>En <?= $course["langue"]?>, <?= $course["etat"]?> le <?= $course["date_publication"] ?></p>
@@ -78,7 +80,7 @@ $data = $stmt->fetchAll();
                         </ol>
 
                     </details>
-                    <footer><strong><?= $course["prix"]?> DH</strong><a class="btn" href="signin.php">S’inscrire</a></footer>
+                    <footer><strong><?= $course["prix"]?> DH</strong><a class="btn" href="signup.php?cours=<?= $course["id"]?>">S’inscrire</a></footer>
                 </article>
             <?php endforeach; ?>
             <!-- ========================== ==========================-->
