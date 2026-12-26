@@ -14,11 +14,13 @@ INSERT INTO categories (nom, description, date_creation) values
 
 
 -- ----------------------------
--- 'Admin@2026!'
--- 'Apprenant@2026!'
+-- ----------
+-- => Admin: admin123
+-- --------
+
 
 INSERT INTO users (nom, email, mot_de_passe, role, date_creation) values
-('Admin Principal', 'admin@plateforme.local', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin', '2026-02-01 09:00:00'),
+('admin', 'admin@gmail.com', '$2y$10$0jZE1ffoLmSCLQDDNiMi4ODzQhOOLjpnkLqeKHh/TPBxR5E3TDWtW', 'admin', '2026-02-01 09:00:00'),
 ('Youssef Benali', 'youssef.benali@example.local', '$2y$10$eImG7h1v6k9z8x2c4v6b8u0n2m4q6w8e0r2t4y6u8i0o2p4a6s8d', 'apprenant', '2026-02-02 10:15:00'),
 ('Salma El Idrissi', 'salma.elidrissi@example.local', '$2y$10$eImG7h1v6k9z8x2c4v6b8u0n2m4q6w8e0r2t4y6u8i0o2p4a6s8d', 'apprenant', '2026-02-02 11:00:00'),
 ('Mehdi Alaoui', 'mehdi.alaoui@example.local', '$2y$10$eImG7h1v6k9z8x2c4v6b8u0n2m4q6w8e0r2t4y6u8i0o2p4a6s8d', 'apprenant', '2026-02-03 08:30:00'),
